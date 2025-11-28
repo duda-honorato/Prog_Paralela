@@ -6,7 +6,7 @@ comm = MPI.COMM_WORLD
 rank = comm.Get_rank()
 size = comm.Get_size()
 
-N = 100_000_0000 // size  # 100 Milhões de pontos / Numero de processos
+N = 100_000 // size  # 100 Milhões de pontos / Numero de processos
 
 start = time.time()
 
