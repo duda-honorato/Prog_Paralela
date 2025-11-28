@@ -8,13 +8,13 @@ rank = comm.Get_rank()
 size = comm.Get_size()
 
 # Quantas repetições por tamanho?
-NUM_RUNS = 10
+NUM_RUNS = 2
 tempo_total = time.time()
 # Tamanhos totais de pontos
 TOTAL_POINTS_LIST = [
     1_000_000,        # 1M
-    10_000_000,       # 10M
-    100_000_000,      # 100M
+    #10_000_000,       # 10M
+    #100_000_000,      # 100M
     #1_000_000_000     # 1B
 ]
 
@@ -32,7 +32,7 @@ for TOTAL_POINTS in TOTAL_POINTS_LIST:
     pi_values = []
     time_values = []
 
-    for _ in range(NUM_RUNS):
+    for _ in range(2):
 
         # --- Cálculo Monte Carlo local ---
         start = time.time()
@@ -63,7 +63,7 @@ for TOTAL_POINTS in TOTAL_POINTS_LIST:
             "pi_std": np.std(pi_values),
             "time_mean": np.mean(time_values),
             "time_std": np.std(time_values),
-            "runs": NUM_RUNS
+            "runs": 2
         })
 
 tempo_total_final = time.time()
